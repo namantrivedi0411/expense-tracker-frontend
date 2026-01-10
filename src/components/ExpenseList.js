@@ -41,69 +41,87 @@ const ExpenseList = ({ expenses, onDelete }) => {
     };
 
     return (
-        <ul className="expense-list">
-            {expenses.map((e) => (
-                <li key={e._id} className="expense-item">
-                    {editingId === e._id ? (
-                        <div className="edit-form">
-                            <input
-                                type="text"
-                                value={editTitle}
-                                onChange={(ev) => setEditTitle(ev.target.value)}
-                                className="edit-input"
-                                placeholder="Expense title"
-                            />
-
-                            <input
-                                type="number"
-                                value={editAmount}
-                                onChange={(ev) => setEditAmount(ev.target.value)}
-                                className="edit-input"
-                                placeholder="Amount"
-                            />
-                        </div>
-                    ) : (
-                        <span>
-                            {e.title} — ₹{e.amount} ({e.category})
-                        </span>
-                    )}
-
-                    <div className="expense-actions">
+        <div>
+            <ul className="expense-list">
+                {expenses.map((e) => (
+                    <li key={e._id} className="expense-item">
                         {editingId === e._id ? (
-                            <>
-                                <button
-                                    className="btn-save"
-                                    onClick={() => saveEdit(e._id)}
-                                >
-                                    Save
-                                </button>
-                                <button
-                                    className="btn-cancel"
-                                    onClick={cancelEdit}
-                                >
-                                    Cancel
-                                </button>
-                            </>
+                            <div className="edit-form">
+                                <input
+                                    type="text"
+                                    value={editTitle}
+                                    onChange={(ev) => setEditTitle(ev.target.value)}
+                                    className="edit-input"
+                                    placeholder="Expense title"
+                                />
+
+                                <input
+                                    type="number"
+                                    value={editAmount}
+                                    onChange={(ev) => setEditAmount(ev.target.value)}
+                                    className="edit-input"
+                                    placeholder="Amount"
+                                />
+                            </div>
                         ) : (
-                            <button
-                                className="btn-edit"
-                                onClick={() => startEdit(e)}
-                            >
-                                Edit
-                            </button>
+                            <div className="expense-info">
+                                <span className="expense-title">
+                                    {e.title}
+                                </span>
+                                <span className="expense-meta">
+                                    ₹{e.amount} • {e.category}
+                                </span>
+                            </div>
                         )}
 
-                        <button
-                            className="btn-delete"
-                            onClick={() => deleteHandler(e._id)}
-                        >
-                            Delete
-                        </button>
-                    </div>
-                </li>
-            ))}
-        </ul>
+                        <div className="expense-actions">
+                            {editingId === e._id ? (
+                                <>
+                                    <button
+                                        className="btn-save"
+                                        onClick={() => saveEdit(e._id)}
+                                    >
+                                        Save
+                                    </button>
+                                    <button
+                                        className="btn-cancel"
+                                        onClick={cancelEdit}
+                                    >
+                                        Cancel
+                                    </button>
+                                </>
+                            ) : (
+                                <button
+                                    className="btn-edit"
+                                    onClick={() => startEdit(e)}
+                                >
+                                    Edit
+                                </button>
+                            )}
+
+                            <button
+                                className="btn-delete"
+                                onClick={() => deleteHandler(e._id)}
+                            >
+                                Delete
+                            </button>
+                        </div>
+                    </li>
+                ))}
+            </ul>
+
+            {/* 🔽 VIEW MORE BUTTON */}
+            {expenses.length >= 5 && (
+                <button
+                    className="view-more-btn"
+                    onClick={() => navigate("/expenses")}
+                >
+                    View More →
+                </button>
+            )}
+        </div>
     );
+
 };
 
 export default ExpenseList;

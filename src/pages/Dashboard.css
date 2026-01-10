@@ -1,3 +1,7 @@
+/* ===============================
+   BASE DASHBOARD (DESKTOP SAFE)
+   =============================== */
+
 .dashboard {
     padding: 30px;
     max-width: 1200px;
@@ -49,18 +53,19 @@
     margin-top: 30px;
 }
 
-/* Make charts centered */
+/* Center charts */
 .chart-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* Recharts text color fix for dark theme */
+/* Recharts text color fix */
 .recharts-text {
     fill: #ffffff !important;
 }
 
+/* Buttons */
 .edit-btn {
     background: var(--primary);
     color: black;
@@ -71,4 +76,194 @@
     background: #e50914;
     color: white;
     margin-left: 8px;
+}
+
+/* ===============================
+   📱 MOBILE RESPONSIVE FIXES
+   =============================== */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        padding: 15px;
+    }
+
+    /* Header stacks better */
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .header h2 {
+        font-size: 20px;
+    }
+
+    /* Cards → single column */
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    /* Charts → stacked */
+    .charts {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Cards full width */
+    .card {
+        padding: 16px;
+    }
+
+    /* Expense list items (Edit/Delete usability) */
+    .expense-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .expense-actions {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+    }
+
+    .expense-actions button {
+        flex: 1;
+        font-size: 14px;
+    }
+
+    /* Inputs & buttons touch-friendly */
+    input,
+    select,
+    button {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    /* Charts scroll-safe */
+    .chart-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* ===============================
+   📱 SMALL PHONES (EXTRA POLISH)
+   =============================== */
+
+@media (max-width: 480px) {
+    .card h2 {
+        font-size: 20px;
+    }
+
+    .card h4 {
+        font-size: 13px;
+    }
+}
+
+/* ===============================
+   💸 EXPENSE LIST UI (DESKTOP + MOBILE)
+   =============================== */
+
+.expense-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Expense text */
+.expense-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.expense-title {
+    font-weight: 500;
+}
+
+.expense-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Edit form */
+.edit-form {
+    display: flex;
+    gap: 10px;
+}
+
+.edit-input {
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* Actions */
+.expense-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* View More button */
+.view-more-btn {
+    margin-top: 12px;
+    background: transparent;
+    color: #4ea8ff;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+/* ===============================
+   📱 EXPENSE LIST – MOBILE FIX
+   =============================== */
+
+@media (max-width: 768px) {
+
+    .expense-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .expense-actions {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+    }
+
+    .expense-actions button {
+        flex: 1;
+        font-size: 14px;
+    }
+
+    .edit-form {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .view-more-btn {
+        width: 100%;
+        text-align: center;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    canvas {
+        max-width: 100% !important;
+    }
 }
