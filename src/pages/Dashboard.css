@@ -1,5 +1,15 @@
 /* ===============================
-   BASE DASHBOARD (DESKTOP SAFE)
+   🌙 ROOT THEME VARIABLES
+   =============================== */
+
+:root {
+    --bg-card: #141414;
+    --primary: #00c853;
+    --text-muted: #9e9e9e;
+}
+
+/* ===============================
+   🖥️ BASE DASHBOARD (DESKTOP SAFE)
    =============================== */
 
 .dashboard {
@@ -15,7 +25,10 @@
     align-items: center;
 }
 
-/* STATS CARDS */
+/* ===============================
+   📊 STATS CARDS
+   =============================== */
+
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -45,7 +58,10 @@
     margin: 0;
 }
 
-/* CHARTS SECTION */
+/* ===============================
+   📈 CHARTS SECTION (FIXED)
+   =============================== */
+
 .charts {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -53,119 +69,30 @@
     margin-top: 30px;
 }
 
-/* Center charts */
+/* Chart container — critical */
 .chart-wrapper {
+    width: 100%;
+    height: 360px;
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
-/* Recharts text color fix */
+/* Force charts to scale */
+.chart-wrapper canvas {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    height: auto !important;
+}
+
+/* Recharts text color (dark theme) */
 .recharts-text {
     fill: #ffffff !important;
 }
 
-/* Buttons */
-.edit-btn {
-    background: var(--primary);
-    color: black;
-    margin-left: 8px;
-}
-
-.delete-btn {
-    background: #e50914;
-    color: white;
-    margin-left: 8px;
-}
-
 /* ===============================
-   📱 MOBILE RESPONSIVE FIXES
-   =============================== */
-
-@media (max-width: 768px) {
-
-    .dashboard {
-        padding: 15px;
-    }
-
-    /* Header stacks better */
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-
-    .header h2 {
-        font-size: 20px;
-    }
-
-    /* Cards → single column */
-    .cards {
-        grid-template-columns: 1fr;
-        gap: 15px;
-        margin: 20px 0;
-    }
-
-    /* Charts → stacked */
-    .charts {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    /* Cards full width */
-    .card {
-        padding: 16px;
-    }
-
-    /* Expense list items (Edit/Delete usability) */
-    .expense-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-
-    .expense-actions {
-        width: 100%;
-        display: flex;
-        gap: 10px;
-    }
-
-    .expense-actions button {
-        flex: 1;
-        font-size: 14px;
-    }
-
-    /* Inputs & buttons touch-friendly */
-    input,
-    select,
-    button {
-        width: 100%;
-        font-size: 15px;
-    }
-
-    /* Charts scroll-safe */
-    .chart-wrapper {
-        width: 100%;
-        overflow-x: auto;
-    }
-}
-
-/* ===============================
-   📱 SMALL PHONES (EXTRA POLISH)
-   =============================== */
-
-@media (max-width: 480px) {
-    .card h2 {
-        font-size: 20px;
-    }
-
-    .card h4 {
-        font-size: 13px;
-    }
-}
-
-/* ===============================
-   💸 EXPENSE LIST UI (DESKTOP + MOBILE)
+   💸 EXPENSE LIST
    =============================== */
 
 .expense-list {
@@ -178,6 +105,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 14px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -216,7 +144,30 @@
     gap: 8px;
 }
 
-/* View More button */
+/* Buttons */
+.btn-edit,
+.edit-btn {
+    background: var(--primary);
+    color: black;
+}
+
+.btn-delete,
+.delete-btn {
+    background: #e50914;
+    color: white;
+}
+
+.btn-save {
+    background: #00c853;
+    color: black;
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+}
+
+/* View More */
 .view-more-btn {
     margin-top: 12px;
     background: transparent;
@@ -228,11 +179,45 @@
 }
 
 /* ===============================
-   📱 EXPENSE LIST – MOBILE FIX
+   📱 MOBILE RESPONSIVE FIXES
    =============================== */
 
 @media (max-width: 768px) {
 
+    .dashboard {
+        padding: 15px;
+    }
+
+    /* Header stacks */
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .header h2 {
+        font-size: 20px;
+    }
+
+    /* Cards stack */
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    /* Charts stack */
+    .charts {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Mobile chart height */
+    .chart-wrapper {
+        height: 260px;
+    }
+
+    /* Expense list stacks */
     .expense-item {
         flex-direction: column;
         align-items: flex-start;
@@ -241,8 +226,6 @@
 
     .expense-actions {
         width: 100%;
-        display: flex;
-        gap: 10px;
     }
 
     .expense-actions button {
@@ -255,6 +238,13 @@
         flex-direction: column;
     }
 
+    input,
+    select,
+    button {
+        width: 100%;
+        font-size: 15px;
+    }
+
     .view-more-btn {
         width: 100%;
         text-align: center;
@@ -262,8 +252,26 @@
     }
 }
 
-@media (max-width: 768px) {
+/* ===============================
+   📱 SMALL PHONES (EXTRA POLISH)
+   =============================== */
+
+@media (max-width: 480px) {
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .card h4 {
+        font-size: 13px;
+    }
+
+    .chart-wrapper {
+        height: 220px;
+    }
+
     canvas {
         max-width: 100% !important;
+        max-height: 100% !important;
     }
 }
