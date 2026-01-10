@@ -1,3 +1,4 @@
+/* ===== CRA DEFAULT (kept) ===== */
 .App {
   text-align: center;
 }
@@ -32,7 +33,289 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* ===============================
+   🔥 MOBILE & DASHBOARD UI FIXES
+   =============================== */
+
+/* General layout */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f5f6fa;
+}
+
+.dashboard {
+  padding: 12px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Cards */
+.card {
+  background: #ffffff;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Summary cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* Expense list */
+.expense-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Buttons */
+button {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-edit {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-save {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-cancel {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Charts wrapper */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ===============================
+   📱 MOBILE RESPONSIVE FIXES
+   =============================== */
+
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  .expense-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .expense-actions {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  button {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .header h2 {
+    font-size: 18px;
+  }
+}
+
+/* ===============================
+   📄 ALL EXPENSES PAGE (MOBILE)
+   =============================== */
+
+.all-expenses-container {
+  padding: 14px;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.month-section {
+  margin-bottom: 22px;
+}
+
+.month-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* Expense row */
+.expense-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.expense-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-title {
+  font-weight: 500;
+  margin: 0;
+}
+
+.expense-category {
+  font-size: 12px;
+  color: #777;
+}
+
+.expense-amount {
+  font-weight: bold;
+  color: #dc3545;
+}
+
+/* 📱 Mobile tweaks */
+@media (max-width: 480px) {
+  .expense-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .expense-amount {
+    align-self: flex-end;
+    font-size: 16px;
+  }
+}
+
+/* ===============================
+   🌙 ALL EXPENSES – DARK THEME FIX
+   =============================== */
+
+.all-expenses-container {
+  padding: 16px;
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Month card (same as dashboard cards) */
+.month-section {
+  background: #111;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Month title */
+.month-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+/* Expense row (dashboard style) */
+.expense-row,
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+}
+
+/* Remove border for last item */
+.expense-row:last-child,
+.expense-item:last-child {
+  border-bottom: none;
+}
+
+/* Left side text */
+.expense-title {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.expense-category {
+  font-size: 12px;
+  color: #aaaaaa;
+}
+
+/* Amount */
+.expense-amount {
+  font-weight: 600;
+  color: #00e676;
+  /* green like dashboard highlights */
+}
+
+/* Mobile spacing */
+@media (max-width: 480px) {
+
+  .expense-row,
+  .expense-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .expense-amount {
+    align-self: flex-end;
+    font-size: 16px;
   }
 }

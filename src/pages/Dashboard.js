@@ -25,7 +25,7 @@ const Dashboard = () => {
         const totalRes = await API.get("/expenses/total");
         setTotal(totalRes.data.total);
 
-        // total income ✅
+        // total income
         const incomeRes = await API.get("/income/total");
         setIncomeTotal(incomeRes.data.total);
     };
@@ -66,8 +66,23 @@ const Dashboard = () => {
                 <AddExpense onAdd={fetchExpenses} />
             </div>
 
+            {/* 🔹 Recent Expenses */}
             <div className="card">
                 <ExpenseList expenses={expenses} onDelete={fetchExpenses} />
+
+                {/* ✅ VIEW MORE BUTTON */}
+                <div
+                    style={{
+                        marginTop: "10px",
+                        textAlign: "right",
+                        cursor: "pointer",
+                        fontWeight: "bold",
+                        color: "#007bff",
+                    }}
+                    onClick={() => navigate("/expenses")}
+                >
+                    View More →
+                </div>
             </div>
 
             <div className="card">

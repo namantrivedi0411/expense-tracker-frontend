@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import AllExpenses from "./pages/AllExpenses";
 
 const PrivateRoute = ({ children }) => {
   const token = localStorage.getItem("token");
@@ -15,11 +16,22 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
+
         <Route
           path="/dashboard"
           element={
             <PrivateRoute>
               <Dashboard />
+            </PrivateRoute>
+          }
+        />
+
+        {/* ✅ NEW ROUTE – View More / All Expenses */}
+        <Route
+          path="/expenses"
+          element={
+            <PrivateRoute>
+              <AllExpenses />
             </PrivateRoute>
           }
         />
@@ -29,4 +41,3 @@ function App() {
 }
 
 export default App;
-
