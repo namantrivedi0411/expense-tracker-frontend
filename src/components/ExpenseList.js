@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import API from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 const ExpenseList = ({ expenses, onDelete }) => {
+    const navigate = useNavigate();
     const [editingId, setEditingId] = useState(null);
     const [editTitle, setEditTitle] = useState("");
     const [editAmount, setEditAmount] = useState("");
